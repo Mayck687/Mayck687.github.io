@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connected · Mayck IA Studio</title><link rel="stylesheet" href="../style.css"></head><body>
+<h1>Mayck IA Studio</h1>
+<div id="msg">Processing…</div>
+<script>
+const p=new URLSearchParams(location.search),m=document.getElementById('msg');
+if(p.get('error')){m.textContent='Authorization was not completed: '+(p.get('error_description')||p.get('error'));}
+else if(p.get('code')){m.innerHTML='<p>Your TikTok account was authorized. Copy the code below and send it back to finish the connection:</p><pre style="white-space:pre-wrap;word-break:break-all;background:#fff;padding:12px;border:1px solid #ccc">'+p.get('code').replace(/[<>&]/g,'')+'</pre>';}
+else{m.textContent='This page receives the TikTok authorization result.';}
+</script>
+<p><a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Service</a></p></body></html>
